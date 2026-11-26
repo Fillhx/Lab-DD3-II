@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Inicio')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu('inicio')}"></nav>
+
+<main class="container">
+    <section class="hero p-5 mb-4 shadow">
+        <h1 class="display-5 fw-bold"><i class="bi bi-car-front-fill"></i> Taller Automotriz</h1>
+        <p class="lead mb-1">Sistema de Gestión de Taller Automotriz</p>
+        <p class="mb-0 text-white-50">Laboratorio #2 — Desarrollo de Software III · Gustavo Restrepo y Santiago Velásquez</p>
+    </section>
+
+    <div class="row g-3">
+        <div class="col-6 col-md-3">
+            <a th:href="@{/clientes}" class="text-decoration-none">
+                <div class="card card-stat shadow-sm text-center p-3">
+                    <i class="bi bi-people fs-1 text-primary"></i>
+                    <h2 class="mb-0" th:text="${totalClientes}">0</h2>
+                    <span class="text-muted">Clientes</span>
+                </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a th:href="@{/vehiculos}" class="text-decoration-none">
+                <div class="card card-stat shadow-sm text-center p-3">
+                    <i class="bi bi-car-front fs-1 text-success"></i>
+                    <h2 class="mb-0" th:text="${totalVehiculos}">0</h2>
+                    <span class="text-muted">Vehículos</span>
+                </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a th:href="@{/servicios}" class="text-decoration-none">
+                <div class="card card-stat shadow-sm text-center p-3">
+                    <i class="bi bi-tools fs-1 text-warning"></i>
+                    <h2 class="mb-0" th:text="${totalServicios}">0</h2>
+                    <span class="text-muted">Servicios</span>
+                </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a th:href="@{/repuestos}" class="text-decoration-none">
+                <div class="card card-stat shadow-sm text-center p-3">
+                    <i class="bi bi-gear fs-1 text-danger"></i>
+                    <h2 class="mb-0" th:text="${totalRepuestos}">0</h2>
+                    <span class="text-muted">Repuestos</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
